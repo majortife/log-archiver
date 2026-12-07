@@ -5,7 +5,7 @@ A Bash CLI utility that compresses log directories into timestamped `.tar.gz` ar
 ## Installation
 
 ```bash
-git clone [https://github.com/majortife/Log-archiver.git](https://github.com/majortife/Log-archiver.git)
+git clone [https://github.com/majortife/log-archiver.git](https://github.com/majortife/log-archiver.git)
 cd Log-archiver
 chmod +x log-archive
 ```
