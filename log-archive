@@ -1,25 +1,28 @@
-# to verify an argument is passed
-if [ -z "$1" ]
-then
-	echo " No argument entered"
-	exit 1
+#!/usr/bin/env bash
+
+# Verify an argument is passed
+if [ -z "$1" ]; then
+    echo "Error: No directory path provided" >&2
+    exit 1
 fi
 
-# Verify the argument is a directory
+# Verify the argument is a valid directory
 if [ ! -d "$1" ]; then
-	 echo "$(date): Error - '$1' is not a valid directory"
-   	 echo "$(date): Error - '$1' is not a valid directory" >> archive.log
-   	 exit 1
+    echo "$(date): Error - '$1' is not a valid directory" >&2
+    echo "$(date): Error - '$1' is not a valid directory" >> archive.log
+    exit 1
 fi
 
 # Archive and compress
 timestamp=$(date +%Y%m%d_%H%M%S)
 archive_name="logs_archive_${timestamp}.tar.gz"
+target_dir=$(dirname "$1")
+target_name=$(basename "$1")
 
-if tar -czf "$archive_name" "$1" &>/dev/null; then
+if tar -czf "$archive_name" -C "$target_dir" "$target_name" 2>/dev/null; then
     echo "$(date): Success - $archive_name created ($1)" >> archive.log
 else
+    echo "$(date): Error - Compression failed for $1" >&2
     echo "$(date): Error - Compression failed for $1" >> archive.log
     exit 1
 fi
-
